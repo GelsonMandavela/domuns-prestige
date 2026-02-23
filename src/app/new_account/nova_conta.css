@@ -1,0 +1,26 @@
+.form-container{
+    text-rendering: optimizeLegibility;
+    /*height: 100vh; viewport height*/
+    background-color: rgb(196, 192, 192);
+}
+
+h1{
+    color: rgb(64, 115, 209);
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 50px;
+    margin-bottom: 0%;
+}
+
+.form-Login{
+    width: 330px;
+    margin: auto; /*se auto-centraliza no meio da tela*/
+}
+
+.login-link a{
+    text-decoration: none; /*eliminar o underline dos links*/
+}
+
+.form-floating{
+    margin-bottom: 10px;
+}

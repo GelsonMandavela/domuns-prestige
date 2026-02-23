@@ -1,0 +1,189 @@
+/* Login Page Styles */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4073d1 0%, #2c4ccc 100%);/*#0d6efd;*/
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Space to avoid content hidden behind fixed navbar */
+.login-page {
+    padding-top: 72px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo a {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;/*Cor da 2ª letra que fica por cima do card*/
+    text-decoration: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo a b {
+    color: #fff;/*Cor da 1ª letra que fica por cima do card*/
+}
+
+/* Glassmorphism effect for card container */
+.login-box .card {
+    background: transparent;
+    border: none;
+}
+
+/* Glassmorphism effect for card body */
+.login-card-body {
+    padding: 30px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.login-box-msg {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* Form Controls */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group .form-control {
+    border-radius: 6px 0 0 6px;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.input-group .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.input-group-text {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    color: #999;
+}
+
+/* Checkbox */
+.form-check {
+    margin-bottom: 0;
+}
+
+.form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Buttons */
+.login-page .btn-primary {    
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.login-page .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);/*movimenta-se um pouco ao passar o mouse sobre o botão*/
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.login-page .btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    border-radius: 6px;
+}
+
+/* Social Auth Links */
+.social-auth-links {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.social-auth-links a {
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.social-auth-links a:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Links */
+.login-card-body p {
+    margin-bottom: 50px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-card-body a {
+    color: black;/*cor das letras que estão dentro dos botões de link*/
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.login-card-body a:hover {
+    color: gray;/*cor que aparece ao passar o mouse sobre os links*/
+}
+
+/* Alert */
+.alert {
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-box {
+        max-width: 100%;
+        padding: 10px;
+    }
+    
+    .login-card-body {
+        padding: 2px;
+    }
+    
+    .login-logo a {
+        font-size: 22px;
+    }
+}
+
