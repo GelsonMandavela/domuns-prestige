@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { iniciarSessao } from "../dados/authService"
 import "./login.css"
 
 export default function Login() {
@@ -27,18 +28,11 @@ export default function Login() {
 
         setLoading(true)
         try {
-            // Aqui você faria a autenticação
-            // const response = await login(email, password)
-            // if (response.success) navigate("/app")
-            
-            // Simulação temporária
-            setTimeout(() => {
-                setLoading(false)
-                navigate("/app")
-            }, 1000)
+            await iniciarSessao(email, password)
+            navigate("/app/dashboard")
         } catch (error) {
             console.error("Erro ao fazer login:", error)
-            setError("Erro ao fazer login. Tente novamente.")
+            setError(error.message || "Erro ao fazer login. Tente novamente.")
             setLoading(false)
         }
     }
@@ -57,6 +51,11 @@ export default function Login() {
                         </div>
                     </div>
                 </nav>
+
+                <Link to="/" className="app-brand app-login-brand">
+                    <span className="app-brand-mark" aria-hidden="true">D</span>
+                    <span>Domuns <b>Prestige</b></span>
+                </Link>
 
                 <div className="card">
                     <div className="card-body login-card-body">
@@ -138,12 +137,12 @@ export default function Login() {
                         </div>
 
                         <p className="mb-1">
-                            <a href="/reset-senha">Esqueci minha senha</a>
+                            <Link to="/app/reset_senha">Esqueci minha senha</Link>
                         </p>
                         <p className="mb-0">
-                            <a href="/new-account" className="text-center">
+                            <Link to="/app/nova_conta" className="text-center">
                                 Criar uma nova conta
-                            </a>
+                            </Link>
                         </p>
                     </div>
                 </div>

@@ -11,13 +11,9 @@ h1, h2, h3, h4, h5, h6{
   line-height: 1.5;
 }
 
-.navbar{
-  padding-top: 0%;
-}
-
-.container-fluid{
+.app-main-nav .container-fluid{
   /*bg-body-tertiary*/
-  background-color: #0d6efd;
+  background-color: transparent;
 }
 
 #banner{

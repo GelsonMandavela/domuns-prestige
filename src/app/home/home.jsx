@@ -1,14 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../components/config/firebase';
+import { iniciarSessao } from '../dados/authService';
 import './home.css';
 
-/**
- * Componente Home - Página de login
- * Baseado no template AdminLTE 4
- * Integrado com Firebase Authentication
- */
 export default function Home() {
   const navigate = useNavigate();
   
@@ -24,9 +18,6 @@ export default function Home() {
     texto: '',
   });
 
-  /**
-   * Manipula mudanças nos campos do formulário
-   */
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
@@ -35,9 +26,6 @@ export default function Home() {
     }));
   };
 
-  /**
-   * Manipula o envio do formulário com autenticação Firebase
-   */
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -54,15 +42,7 @@ export default function Home() {
     }
 
     try {
-      // Faz login com Firebase
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
-
-      const user = userCredential.user;
-      console.log('Login bem-sucedido:', user.email);
+      await iniciarSessao(formData.email, formData.password);
 
       // Armazena preferência de "Lembrar-me"
       if (formData.rememberMe) {
@@ -84,37 +64,10 @@ export default function Home() {
         navigate('/app/dashboard');
       }, 1500);
     } catch (error) {
-      console.error('Erro no login:', error.code, error.message);
-
-      let msgParaUsuario = 'Ocorreu um erro desconhecido. Tente novamente.';
-
-      // Trata diferentes tipos de erro do Firebase
-      switch (error.code) {
-        case 'auth/invalid-email':
-          msgParaUsuario = 'O formato do e-mail é inválido.';
-          break;
-        case 'auth/user-not-found':
-          msgParaUsuario = 'Usuário não encontrado. Verifique o e-mail.';
-          break;
-        case 'auth/wrong-password':
-          msgParaUsuario = 'Senha incorreta. Tente novamente.';
-          break;
-        case 'auth/invalid-credential':
-          msgParaUsuario = 'E-mail ou Senha inválida.';
-          break;
-        case 'auth/user-disabled':
-          msgParaUsuario = 'Esta conta foi desativada.';
-          break;
-        case 'auth/too-many-requests':
-          msgParaUsuario = 'Muitas tentativas de login. Tente mais tarde.';
-          break;
-        default:
-          msgParaUsuario = error.message || msgParaUsuario;
-      }
-
+      console.error('Erro no login:', error);
       setMensagem({
         tipo: 'erro',
-        texto: msgParaUsuario,
+        texto: error.message || 'Não foi possível iniciar sessão. Tente novamente.',
       });
     } finally {
       setIsLoading(false);
@@ -126,8 +79,9 @@ export default function Home() {
       <div className="login-box">
         {/* Logo */}
         <div className="login-logo">
-          <Link to="/">
-            <b>Admin</b>LTE
+          <Link to="/" className="app-brand">
+            <span className="app-brand-mark" aria-hidden="true">D</span>
+            <span>Domuns <b>Prestige</b></span>
           </Link>
         </div>
 
@@ -238,25 +192,7 @@ export default function Home() {
             <div className="social-auth-links text-center mb-3 d-grid gap-2">
               <p>- OU -</p>
 
-              {/* Login Social */}
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => console.log('Login com Facebook')}
-                disabled={isLoading}
-              >
-                <i className="bi bi-facebook me-2"></i>
-                Entrar com Facebook
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger"
-                onClick={() => console.log('Login com Google')}
-                disabled={isLoading}
-              >
-                <i className="bi bi-google me-2"></i>
-                Entrar com Google
-              </button>
+              <span className="text-muted">Autenticação local pela base de dados SQLite</span>
             </div>
 
             {/* Links Adicionais */}

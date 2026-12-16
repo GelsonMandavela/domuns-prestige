@@ -1,10 +1,9 @@
 import './lista_clientes.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { deleteDoc, doc } from 'firebase/firestore';
-import { db } from '../components/config/firebase';
-import penIcon from '../../assets/pen-to-square.svg';
-import trashIcon from '../../assets/trash-can.svg';
+import { removerCliente } from './clientService';
+import penIcon from '../img/pen-to-square.svg';
+import trashIcon from '../img/trash-can.svg';
 
 export default function Lista_Clientes({ clientes, onClienteDeletado }) {
   const navigate = useNavigate();
@@ -38,8 +37,7 @@ export default function Lista_Clientes({ clientes, onClienteDeletado }) {
   const confirmarDelecao = async () => {
     setDeletando(true);
     try {
-      await deleteDoc(doc(db, 'Lista_Clientes', clienteEmAcao.id));
-      console.log(`✅ Cliente ${clienteEmAcao.nome} deletado com sucesso`);
+      await removerCliente(clienteEmAcao.id);
       if (onClienteDeletado) {
         onClienteDeletado(clienteEmAcao.id);
       }
@@ -81,8 +79,8 @@ export default function Lista_Clientes({ clientes, onClienteDeletado }) {
             </tr>
           ) : (
             clientesValidos.map((cliente) => (
-              <tr key={cliente.id || Math.random()}>
-                <th scope="row">{cliente.id ? cliente.id.substring(0, 8) : '-'}</th>
+              <tr key={cliente.id}>
+                <th scope="row">{cliente.id ? String(cliente.id).substring(0, 8) : '-'}</th>
                 <td>{cliente.nome || '-'}</td>
                 <td>{cliente.tel || '-'}</td>
                 <td>{cliente.endereco || '-'}</td>

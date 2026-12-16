@@ -1,42 +1,51 @@
 import './reset_senha.css';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { sendPasswordResetEmail } from 'firebase/auth';
-import { auth } from '../components/config/firebase';
+import { redefinirSenha } from '../dados/authService';
 
 export default function Reset_Senha(){
 
     const [email, setEmail] = useState('');
+    const [codigoRecuperacao, setCodigoRecuperacao] = useState('');
+    const [senha, setSenha] = useState('');
+    const [confirmarSenha, setConfirmarSenha] = useState('');
     const [mensagem, setMensagem] = useState('');
+    const [estaAProcessar, setEstaAProcessar] = useState(false);
 
-    function Regain(){
-      if (!email || !email.includes('@')) {
-      setMensagem('Por favor, insira um email válido.');
-      return;
-    }
-    sendPasswordResetEmail(auth, email)
-      .then(() => {
-        setMensagem('Email de recuperação enviado com sucesso!');
-      })
-      .catch(error => {
-        setMensagem(`Erro ao enviar email: ${error.code} - ${error.message}`);
-      });
-        /*
-        sendPasswordResetEmail(email)
-        .then(userCredential=>{const user = userCredential.user;
-         alert('Email enviado com sucesso!', user);})
-        .catch(error=>{setMensagem('Erro ao enviar email: ', error.code, error.message)})*/
+    async function Regain(event){
+      event.preventDefault();
+      setMensagem('');
+      if (senha !== confirmarSenha) {
+        setMensagem('As senhas não coincidem.');
+        return;
+      }
+
+      setEstaAProcessar(true);
+      try {
+        await redefinirSenha(email, codigoRecuperacao, senha);
+        setMensagem('Senha alterada. Inicie sessão com a nova senha.');
+        setCodigoRecuperacao('');
+        setSenha('');
+        setConfirmarSenha('');
+      } catch (error) {
+        console.error('Erro ao redefinir a senha:', error);
+        setMensagem(error.message || 'Não foi possível redefinir a senha.');
+      } finally {
+        setEstaAProcessar(false);
+      }
     }
     return (
-    <section className='general'>        
+    <section className='general'>
+      <nav className="account-back-nav" aria-label="Navegação da conta">
+        <Link to="/" className="account-back-link">← Voltar</Link>
+      </nav>
       <div className='form-container'>
         <h1>Recuperação de Senha</h1>
       </div>
 
         <div className="d-flex align-items-center text-center form-container">        
-            <form className="form-Login">                 
-             <img className="perfil" src="/src/assets/user-large.svg" alt="foto-perfil" width="200px" height={130}></img> <br/> <br/> 
-             {/*<img className="perfil" src="/src/assets/user-large.svg" alt="foto-perfil" width="200px" height={130} /> <br /><br /> */}
+            <form className="form-Login" onSubmit={Regain}>
+             <div className="app-form-mark" aria-hidden="true">DP</div>
 
               <div className="form-floating">
                 <input
@@ -44,20 +53,67 @@ export default function Reset_Senha(){
               type="email"
               className="form-control"
               id="floatingInput"
-              placeholder="name@example.com"
-              /*_mstplaceholder="299455" _msthash="7"*/
+              placeholder=" "
+              value={email}
+              required
+              disabled={estaAProcessar}
             />  
-                <label htmlFor="floatingInput" /*_msttexthash="441363" _msthash="8"*/>email</label> </div> 
-                
-                        <button onClick={Regain} className="btn btn-primary w-100 py-2" type="button" /*_msttexthash="77766" _msthash="12"*/>Enviar</button>
+                <label htmlFor="floatingInput">E-mail</label>
+              </div>
 
-                        {mensagem && (
-            <div className={`alert ${mensagem.includes('Erro') ? 'alert-danger' : 'alert-success'} mt-3`} role="alert">
-              {mensagem}
-            </div>
-          )}
-                        {/*//Operador Ternário: sucesso ==1 ? 'faça iiso' : 'faça aquilo'
-                        mensagem.length > 0 ? <div className="alert alert-danger mt-3" role="alert">{mensagem}</div> : null*/}
+              <div className="form-floating">
+                <input
+                  onChange={(e) => setCodigoRecuperacao(e.target.value)}
+                  type="text"
+                  className="form-control"
+                  id="recoveryCode"
+                  placeholder=" "
+                  value={codigoRecuperacao}
+                  required
+                  disabled={estaAProcessar}
+                />
+                <label htmlFor="recoveryCode">Código de recuperação</label>
+              </div>
+
+              <div className="form-floating">
+                <input
+                  onChange={(e) => setSenha(e.target.value)}
+                  type="password"
+                  className="form-control"
+                  id="newPassword"
+                  placeholder=" "
+                  value={senha}
+                  minLength={8}
+                  required
+                  disabled={estaAProcessar}
+                />
+                <label htmlFor="newPassword">Nova senha</label>
+              </div>
+
+              <div className="form-floating">
+                <input
+                  onChange={(e) => setConfirmarSenha(e.target.value)}
+                  type="password"
+                  className="form-control"
+                  id="confirmNewPassword"
+                  placeholder=" "
+                  value={confirmarSenha}
+                  minLength={8}
+                  required
+                  disabled={estaAProcessar}
+                />
+                <label htmlFor="confirmNewPassword">Confirmar nova senha</label>
+              </div>
+
+              <button className="btn btn-primary w-100 py-2" type="submit" disabled={estaAProcessar}>
+                {estaAProcessar ? 'A redefinir...' : 'Redefinir senha'}
+              </button>
+
+              {mensagem && (
+                <div className={`alert ${mensagem.startsWith('Senha alterada') ? 'alert-success' : 'alert-danger'} mt-3`} role="alert">
+                  {mensagem}
+                </div>
+              )}
 
                         <div className='login-link mt-5'>
                             <Link to="/app" className="mx-3">Efetuar Login </Link>

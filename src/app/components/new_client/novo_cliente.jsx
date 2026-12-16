@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Main_Menu from "../main_menu/main_menu";
-import { db } from "../config/firebase"; // caminho ajustado
-import { collection, addDoc, doc, updateDoc } from "firebase/firestore";
+import { atualizarCliente, criarCliente } from "../../dados/clientService";
 
 export default function Novo_Cliente() {
   const location = useLocation();
@@ -40,28 +39,21 @@ export default function Novo_Cliente() {
 
     try {
       const dadosCliente = {
-        nome,
-        tel,
-        endereco,
-        email,
-        atualizadoEm: new Date()
+        nome: nome.trim(),
+        tel: tel.trim(),
+        endereco: endereco.trim(),
+        email: email.trim(),
       };
 
       if (clienteEditar?.id) {
-        // Edita cliente existente
-        await updateDoc(doc(db, "Lista_Clientes", clienteEditar.id), dadosCliente);
+        await atualizarCliente(clienteEditar.id, dadosCliente);
         setMensagem("✅ Cliente atualizado com sucesso!");
         setTimeout(() => {
-          navigate("/app/home");
+          navigate("/app/clientes");
         }, 1500);
       } else {
-        // Cria novo cliente
-        await addDoc(collection(db, "Lista_Clientes"), {
-          ...dadosCliente,
-          criadoEm: new Date()
-        });
+        await criarCliente(dadosCliente);
         setMensagem("✅ Cliente cadastrado com sucesso!");
-        // Limpa os campos após salvar
         setNome("");
         setTel("");
         setEndereco("");
@@ -69,16 +61,16 @@ export default function Novo_Cliente() {
       }
     } catch (error) {
       console.error("Erro ao salvar cliente:", error);
-      setMensagem("❌ Erro ao salvar cliente. Tente novamente.");
+      setMensagem(`❌ ${error.message || "Erro ao salvar cliente. Tente novamente."}`);
     } finally {
       setEstaSalvando(false);
     }
   };
 
   return (
-    <div>
+    <div className="app-client-page">
       <Main_Menu />
-      <div className="container mt-5">
+      <main className="container mt-5 app-client-card">
         <h1>Cadastro de Clientes</h1>
 
         <form
@@ -148,7 +140,7 @@ export default function Novo_Cliente() {
             {mensagem}
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }

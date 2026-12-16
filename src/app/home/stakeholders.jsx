@@ -22,12 +22,9 @@ export default function Home() {
         const lista = await clientService();
         setClientes(lista);
         setFiltrados(lista);
-        if (lista.length === 0) {
-          console.warn('⚠️ Nenhum cliente encontrado no Firestore. Verifique a coleção "Lista_Clientes".');
-        }
       } catch (err) {
         console.error('❌ Erro ao carregar clientes:', err);
-        setErro('Erro ao carregar clientes. Verifique a conexão com Firestore.');
+        setErro(err.message || 'Erro ao carregar clientes. Verifique a ligação à base de dados.');
       } finally {
         setCarregando(false);
       }
@@ -68,11 +65,10 @@ export default function Home() {
 
 
   return (
-    <div>
+    <div className="app-records-page">
       <Main_Menu />
-      <div className='container mt-4'>
+      <main className='container mt-4 app-records-card'>
         <h1 className='mb-4'>Clientes Cadastrados</h1>
-        <Link to="/app/novo_cliente" className="mx-3">/app/novo_cliente </Link>
 
         {carregando && <p className="alert alert-info">Carregando clientes...</p>}
         {erro && <p className="alert alert-danger">{erro}</p>}
@@ -80,7 +76,7 @@ export default function Home() {
         <div className='row align-items-center mb-4'>
 
           <div className='col-4'>
-            <button className="btn btn-primary" type="submit">Add Cliente</button>
+            <Link to="/app/novo_cliente" className="btn btn-primary">Adicionar cliente</Link>
           </div>
 
           <div className='col-8'>
@@ -109,7 +105,7 @@ export default function Home() {
 
         {/* 🧾 Lista filtrada */}
         <Lista_Clientes clientes={filtrados} onClienteDeletado={handleClienteDeletado} />
-      </div>
+      </main>
     </div>
   );
 }
