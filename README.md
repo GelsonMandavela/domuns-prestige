@@ -13,6 +13,13 @@ npm run dev
 
 O comando inicia a aplicação web e a API. Abra o endereço local apresentado pelo Vite.
 
+## Publicação no GitHub Pages
+
+O workflow de GitHub Actions compila o frontend com o base path do repositório e
+publica o conteúdo de `dist/`. Nas definições do repositório, configure **Pages →
+Build and deployment → Source** como **GitHub Actions**. O workflow também publica
+uma página de fallback para permitir abrir e atualizar rotas da aplicação.
+
 ## Estrutura do projeto
 
 - `index.html`: única página de entrada do Vite.

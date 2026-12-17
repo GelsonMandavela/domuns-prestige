@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './site.css'
 
 const exampleJobs = [
@@ -67,8 +68,8 @@ function Header() {
       </nav>
 
       <div className="site-header-actions">
-        <a className="site-login" href="/login">Entrar</a>
-        <a className="site-button site-button-small" href="/app/nova_conta">Criar conta</a>
+        <Link className="site-login" to="/login">Entrar</Link>
+        <Link className="site-button site-button-small" to="/app/nova_conta">Criar conta</Link>
       </div>
     </header>
   )
@@ -207,13 +208,13 @@ function Site() {
                   <p>{job.company} <span>·</span> {job.location}</p>
                 </div>
                 <span className="site-job-type">{job.type}</span>
-                <a className="site-job-arrow" href="/app/nova_conta" aria-label={`Criar conta para candidatar-se a ${job.title}`}>↗</a>
+                <Link className="site-job-arrow" to="/app/nova_conta" aria-label={`Criar conta para candidatar-se a ${job.title}`}>↗</Link>
               </article>
             )) : (
               <p className="site-empty-jobs">Não encontrámos exemplos para essa pesquisa. Experimente outro termo.</p>
             )}
           </div>
-          <a className="site-button site-button-outline" href="/app/nova_conta">Criar perfil de candidato <span aria-hidden="true">→</span></a>
+          <Link className="site-button site-button-outline" to="/app/nova_conta">Criar perfil de candidato <span aria-hidden="true">→</span></Link>
         </section>
 
         <section className="site-learning" id="formacao">
@@ -231,7 +232,7 @@ function Site() {
               Formação profissional para quem quer crescer e para empresas que
               querem preparar as suas equipas.
             </p>
-            <a className="site-button" href="/app/nova_conta">Descobrir formação <span aria-hidden="true">↗</span></a>
+            <Link className="site-button" to="/app/nova_conta">Descobrir formação <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
 
@@ -240,7 +241,7 @@ function Site() {
             <p className="site-eyebrow">Para organizações</p>
             <h2>Vamos encontrar o talento certo para a sua equipa.</h2>
           </div>
-          <a className="site-button site-button-light" href="/login">Fale connosco <span aria-hidden="true">↗</span></a>
+          <Link className="site-button site-button-light" to="/login">Fale connosco <span aria-hidden="true">↗</span></Link>
         </section>
       </main>
 
